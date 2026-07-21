@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy AI — Learn Anything, Simply</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <h1>StudyBuddy AI</h1>
+            </div>
+            <p class="tagline">Ask anything. Learn everything. Simply.</p>
+        </header>
+
+        <section class="chat-card">
+            <div class="input-section">
+                <label for="question" class="input-label">What would you like to learn today?</label>
+                <textarea
+                    id="question"
+                    class="question-input"
+                    placeholder="e.g., How do black holes form? What is a Python dictionary? Why is the sky blue?"
+                    rows="3"
+                ></textarea>
+
+                <div class="examples">
+                    <span class="examples-label">Try one of these:</span>
+                    <div class="example-chips">
+                        <button class="chip" data-question="How do black holes form?">🌌 Black holes</button>
+                        <button class="chip" data-question="What is the Pythagorean theorem and why does it work?">📐 Pythagorean theorem</button>
+                        <button class="chip" data-question="Write a simple Python function to check if a number is even.">🐍 Python code</button>
+                        <button class="chip" data-question="Explain photosynthesis like I'm 10 years old.">🌱 Photosynthesis</button>
+                    </div>
+                </div>
+
+                <button id="askBtn" class="ask-button">
+                    <span class="btn-text">Explain It</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="loader">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <p>Thinking of the simplest way to explain this…</p>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div id="answerSection" class="answer-section hidden">
+                <div class="answer-header">
+                    <span class="answer-icon">💡</span>
+                    <h2>Here's a simple explanation</h2>
+                    <button id="copyBtn" class="copy-button" title="Copy answer">
+                        <span class="copy-icon">📋</span>
+                        <span class="copy-text">Copy</span>
+                    </button>
+                </div>
+                <div id="answer" class="answer-content markdown-body"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Powered by AI • Designed for curious minds ✨</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
