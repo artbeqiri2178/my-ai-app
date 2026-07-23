@@ -6,8 +6,9 @@
     <title>StudyBuddy AI — Learn Anything, Simply</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-    <!-- Marked.js for Markdown parsing -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Modern Startup Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
@@ -17,32 +18,79 @@
         <div class="shape shape-3"></div>
     </div>
 
-    <main class="container">
+    <!-- History Sidebar -->
+    <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+    <aside id="historySidebar" class="history-sidebar">
+        <div class="sidebar-header">
+            <h3>📜 History</h3>
+            <button id="closeSidebarBtn" class="close-btn">✕</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+    </aside>
+
+    <main class="main-container" id="mainContainer">
         <header class="header">
-            <div class="logo">
-                <span class="logo-icon">📚</span>
-                <h1>StudyBuddy AI</h1>
+            <div class="header-top">
+                <button id="openSidebarBtn" class="icon-btn">☰</button>
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <h1>StudyBuddy AI</h1>
+                </div>
+                <div class="spacer"></div>
             </div>
             <p class="tagline">Ask anything. Learn everything. Simply.</p>
         </header>
 
         <section class="chat-card">
+            <div class="selectors-row">
+                <div class="select-group">
+                    <label for="educationLevel">Education</label>
+                    <div class="select-wrapper">
+                        <select id="educationLevel" class="select-input">
+                            <option value="Middle School">Middle School</option>
+                            <option value="High School" selected>High School</option>
+                            <option value="College">College</option>
+                            <option value="Graduate">Graduate</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="select-group">
+                    <label for="subject">Subject</label>
+                    <div class="select-wrapper">
+                        <select id="subject" class="select-input">
+                            <option value="General Knowledge" selected>General</option>
+                            <option value="Mathematics">Math</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Computer Science">Coding</option>
+                            <option value="Literature">Literature</option>
+                            <option value="Art">Art</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
             <div class="input-section">
                 <label for="question" class="input-label">What would you like to learn today?</label>
-                <textarea
-                    id="question"
-                    class="question-input"
-                    placeholder="e.g., How do black holes form? What is a Python dictionary? Why is the sky blue?"
-                    rows="3"
-                ></textarea>
+                <div class="textarea-wrapper">
+                    <textarea
+                        id="question"
+                        class="question-input"
+                        placeholder="e.g., How do black holes form? What is the Pythagorean theorem?"
+                        rows="3"
+                    ></textarea>
+                    <button id="micBtn" class="mic-button" title="Ask by voice">
+                        🎤
+                    </button>
+                </div>
 
                 <div class="examples">
                     <span class="examples-label">Try one of these:</span>
                     <div class="example-chips">
                         <button class="chip" data-question="How do black holes form?">🌌 Black holes</button>
-                        <button class="chip" data-question="What is the Pythagorean theorem and why does it work?">📐 Pythagorean theorem</button>
-                        <button class="chip" data-question="Write a simple Python function to check if a number is even.">🐍 Python code</button>
-                        <button class="chip" data-question="Explain photosynthesis like I'm 10 years old.">🌱 Photosynthesis</button>
+                        <button class="chip" data-question="What is the Pythagorean theorem?">📐 Math</button>
+                        <button class="chip" data-question="Explain Python dictionaries.">🐍 Coding</button>
+                        <button class="chip" data-question="Why did WWI start?">⚔️ History</button>
                     </div>
                 </div>
 
@@ -54,9 +102,7 @@
 
             <div id="loading" class="loading hidden">
                 <div class="loader">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                    <span></span><span></span><span></span>
                 </div>
                 <p>Thinking of the simplest way to explain this…</p>
             </div>
@@ -67,18 +113,15 @@
                 <div class="answer-header">
                     <span class="answer-icon">💡</span>
                     <h2>Here's a simple explanation</h2>
-                    <button id="copyBtn" class="copy-button" title="Copy answer">
-                        <span class="copy-icon">📋</span>
-                        <span class="copy-text">Copy</span>
-                    </button>
+                    <div class="action-buttons">
+                        <button id="readBtn" class="action-button" title="Read Aloud"><span>🔊</span></button>
+                        <button id="exportBtn" class="action-button" title="Export Notes"><span>⬇️</span></button>
+                        <button id="copyBtn" class="action-button" title="Copy"><span>📋</span></button>
+                    </div>
                 </div>
                 <div id="answer" class="answer-content markdown-body"></div>
             </div>
         </section>
-
-        <footer class="footer">
-            <p>Powered by AI • Designed for curious minds ✨</p>
-        </footer>
     </main>
 
     <script src="script.js"></script>
